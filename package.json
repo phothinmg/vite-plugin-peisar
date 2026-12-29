@@ -16,6 +16,9 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       }
+    },
+    "./client": {
+      "types": "./client.d.ts"
     }
   },
   "scripts": {
