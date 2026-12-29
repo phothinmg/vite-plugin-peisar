@@ -1,0 +1,57 @@
+{
+  "name": "vite-plugin-peisar",
+  "version": "1.0.3",
+  "description": "Vite plugin for Peisar",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "types": "dist/index.d.cts",
+  "module": "dist/index.mjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "lint": "biome check src --write",
+    "fmt": "biome format --write",
+    "build": "susee build",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test"
+  },
+  "keywords": [
+    "vite-plugin",
+    "peisar",
+    "markdown"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "peisar": "^2.5.5",
+    "peisar-utils": "^1.0.3",
+    "susee": "^3.0.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "peerDependencies": {
+    "peisar": "^2.5.5",
+    "peisar-utils": "^1.0.3",
+    "vite": "^8.4.6"
+  },
+  "files": [
+    "dist/**/*",
+    "LICENSE",
+    "README.md",
+    "package.json",
+    "client.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
