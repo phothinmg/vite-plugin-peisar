@@ -83,10 +83,11 @@ The plugin also sets cross-origin isolation headers on Vite's development and pr
 ```sh
 npm install
 npm test
+npm run test:integration
 npm run lint
 ```
 
-`npm test` builds the package and runs the Node.js unit tests. The package build is also run automatically when creating a package for publishing.
+`npm test` builds the package and runs the Node.js unit tests. `npm run test:integration` builds the package and runs a Vite build smoke test. The GitHub Actions Vite compatibility workflow runs that smoke test against Vite 7.0.0 and 8.0.0. The package build is also run automatically when creating a package for publishing.
 
 ## License
 

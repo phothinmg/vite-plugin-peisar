@@ -26,6 +26,7 @@
     "fmt": "biome format --write",
     "build": "susee build",
     "prepack": "npm run build",
+    "test:integration": "npm run build && node --test test/vite.integration.test.js",
     "test": "npm run build && node --test"
   },
   "keywords": [
@@ -45,7 +46,7 @@
   "peerDependencies": {
     "peisar": "^2.5.5",
     "peisar-utils": "^1.0.3",
-    "vite": "^8.4.6"
+    "vite": "^8.0.0"
   },
   "files": [
     "dist/**/*",
