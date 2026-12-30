@@ -1,6 +1,6 @@
 {
   "name": "vite-plugin-peisar",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Vite plugin for Peisar",
   "type": "module",
   "main": "dist/index.cjs",
@@ -27,6 +27,7 @@
     "build": "susee build",
     "prepack": "npm run build",
     "test:integration": "npm run build && node --test test/vite.integration.test.js",
+    "test:integration:matrix": "npm run build && node scripts/vite-matrix.js",
     "test": "npm run build && node --test"
   },
   "keywords": [
@@ -46,7 +47,7 @@
   "peerDependencies": {
     "peisar": "^2.5.5",
     "peisar-utils": "^1.0.3",
-    "vite": "^8.0.0"
+    "vite": "^7.0.0 || ^8.0.0"
   },
   "files": [
     "dist/**/*",

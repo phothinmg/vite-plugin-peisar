@@ -3,10 +3,13 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { build } from "vite";
 import { peisarPlugin } from "../dist/index.mjs";
 
-test("builds a Markdown import with Vite", async () => {
+const { build, version } = await import(
+	process.env.VITE_INTEGRATION_MODULE || "vite"
+);
+
+test(`builds a Markdown import with Vite ${version}`, async () => {
 	const root = mkdtempSync(path.join(tmpdir(), "vite-plugin-peisar-"));
 	const sourceDirectory = path.join(root, "src");
 	mkdirSync(sourceDirectory);
@@ -49,7 +52,9 @@ test("builds a Markdown import with Vite", async () => {
 		const chunks = outputs.filter((output) => output.type === "chunk");
 
 		assert.ok(chunks.length > 0, "Vite should produce a JavaScript chunk");
-		assert.ok(chunks.some(({ code }) => code.includes("Vite integration</h1>")));
+		assert.ok(
+			chunks.some(({ code }) => code.includes("Vite integration</h1>")),
+		);
 		assert.ok(chunks.some(({ code }) => code.includes("Smoke test")));
 	} finally {
 		rmSync(root, { recursive: true, force: true });
